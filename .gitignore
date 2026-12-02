@@ -1,0 +1,11 @@
+# editors
+.vscode
+*.swp
+*~
+
+# build
+/build*
+/twister-out*
+
+# docs
+/doc/_build*

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<div id="app">
+  <form class="row g-2 align-items-end mb-3"
+        hx-get="{{ url_for('index') }}" hx-trigger="submit, change"
+        hx-target="#app" hx-select="#app" hx-swap="outerHTML"
+        hx-push-url="true">
+    <div class="col-auto">
+      <label class="form-label small mb-0" for="node">Node ID</label>
+      <input class="form-control form-control-sm" id="node" name="node"
+             list="node-list" inputmode="numeric" autocomplete="off"
+             placeholder="type or pick" value="{{ node_text }}">
+      <datalist id="node-list">
+        {% for n in nodes %}
+        <option value="{{ n }}"></option>
+        {% endfor %}
+      </datalist>
+    </div>
+    <div class="col-auto">
+      <label class="form-label small mb-0" for="range">Range</label>
+      <select class="form-select form-select-sm" id="range" name="range">
+        {% for r in ranges %}
+        <option value="{{ r }}"{% if r == range_name %} selected{% endif %}>{{ r }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-sm btn-primary" type="submit">Show</button>
+    </div>
+  </form>
+
+  {% if node_error %}
+  {% with message = node_error %}
+  {% include "partials/notice.html" %}
+  {% endwith %}
+  {% else %}
+  <div hx-get="{{ url_for('partial_latest', node=node) }}"
+       hx-trigger="every 2s" hx-swap="innerHTML">
+    {% include "partials/latest.html" %}
+  </div>
+
+  <div hx-get="{{ url_for('partial_charts', node=node, range=range_name) }}"
+       hx-trigger="every {{ refresh }}s" hx-swap="innerHTML">
+    {% include "partials/charts.html" %}
+  </div>
+
+  <div hx-get="{{ url_for('partial_recent', node=node) }}"
+       hx-trigger="every 5s" hx-swap="innerHTML">
+    {% include "partials/recent.html" %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

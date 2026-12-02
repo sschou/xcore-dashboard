@@ -1,0 +1,25 @@
+{% if recent %}
+<div class="card mb-3">
+  <div class="card-header small">Latest samples</div>
+  <div class="table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead>
+        <tr><th>Board time</th><th class="text-end">&deg;C</th>
+            <th class="text-end">hPa</th><th class="text-end">%RH</th>
+            <th class="text-end">M33 time (s)</th></tr>
+      </thead>
+      <tbody>
+        {% for r in recent %}
+        <tr>
+          <td><time data-ms="{{ r['board_time_ms'] }}"></time></td>
+          <td class="text-end">{{ "%.2f"|format(r["temperature_mc"] / 1000) }}</td>
+          <td class="text-end">{{ "%.2f"|format(r["pressure_pa_x10"] / 1000) }}</td>
+          <td class="text-end">{{ "%.1f"|format(r["humidity_mrh"] / 1000) }}</td>
+          <td class="text-end">{{ "%.1f"|format(r["m33_time_ms"] / 1000) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}

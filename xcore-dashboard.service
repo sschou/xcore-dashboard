@@ -1,0 +1,13 @@
+[Unit]
+Description=xcore telemetry dashboard
+After=network.target
+
+[Service]
+Environment=XCORE_DB_PATH=/var/lib/xcore/telemetry.db
+Environment=DASH_PORT=8080
+ExecStart=/usr/bin/python3 /usr/share/xcore-dashboard/app.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

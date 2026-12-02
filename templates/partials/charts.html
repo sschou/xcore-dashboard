@@ -1,0 +1,19 @@
+{% if series is none or points == 0 %}
+<div class="alert alert-info">No data in this range.</div>
+{% else %}
+<div class="row g-3 mb-3">
+  {% for key, title, unit, colour in [("temp", "Temperature", "&deg;C", "#dc3545"),
+                                      ("pres", "Pressure", "hPa", "#0d6efd"),
+                                      ("hum",  "Humidity", "%RH", "#198754")] %}
+  <div class="col-12 col-lg-4">
+    <div class="card"><div class="card-body">
+      <div class="small text-body-secondary mb-1">{{ title }} ({{ unit|safe }})</div>
+      <div style="position: relative; height: 220px;">
+        <canvas data-span-ms="{{ span_ms }}" data-colour="{{ colour }}"
+                data-series='{{ series[key]|tojson }}'></canvas>
+      </div>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

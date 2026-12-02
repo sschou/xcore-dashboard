@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block body %}
+{% include "partials/error.html" %}
+<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('index') }}">Retry</a>
+{% endblock %}

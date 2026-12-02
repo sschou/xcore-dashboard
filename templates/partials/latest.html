@@ -1,0 +1,35 @@
+{% macro metric(label, value, unit) %}
+  <div class="col-6 col-md-3">
+    <div class="card">
+        <div class="card-body py-2">
+      <div class="text-body-secondary small">{{ label }}</div>
+      <div class="fs-3">{{ value }} <small>{{ unit|safe }}</small></div>
+        </div>
+    </div>
+  </div>
+{% endmacro %}
+
+{% if latest is none %}
+<div class="alert alert-info">No samples yet.</div>
+{% else %}
+<div class="row g-3 mb-3">
+  {{ metric("Temperature", "%.2f"|format(latest["temperature_mc"] / 1000), "&deg;C") }}
+  {{ metric("Pressure", "%.2f"|format(latest["pressure_pa_x10"] / 1000), "hPa") }}
+  {{ metric("Humidity", "%.1f"|format(latest["humidity_mrh"] / 1000), "%RH") }}
+
+  <div class="col-6 col-md-3">
+    <div class="card">
+        <div class="card-body py-2">
+            <div class="text-body-secondary small">Last sample</div>
+            <div class="fs-5">
+                {% if age_s > stale_after %}
+                <span class="badge text-bg-warning">{{ age_s }} s ago</span>
+                {% else %}
+                <span class="badge text-bg-success">{{ age_s }} s ago</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+{% endif %}
